@@ -130,7 +130,7 @@ export const WalletConnectionButton: React.FC<WalletConnectionButtonProps> = ({
         <div className="grid gap-3">
           {installedWallets.map((walletItem) => (
             <Button
-              key={walletItem.adapter.name}
+              key={`${walletItem.adapter.name}-${walletItem.readyState}`}
               onClick={() => handleWalletSelect(walletItem.adapter.name)}
               variant="outline"
               className="w-full justify-start"
@@ -138,6 +138,8 @@ export const WalletConnectionButton: React.FC<WalletConnectionButtonProps> = ({
               <Image
                 src={walletItem.adapter.icon}
                 alt={walletItem.adapter.name}
+                width={20}
+                height={20}
                 className="h-5 w-5 mr-3"
               />
               {walletItem.adapter.name}
